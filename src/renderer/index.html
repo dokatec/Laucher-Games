@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Steam Deck / PC Launcher</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="app-container">
+      <aside class="sidebar">
+        <div class="brand">
+          <i class="fa-solid fa-gamepad brand-icon"></i>
+          <span>BIBLIOTECA</span>
+        </div>
+        <nav class="nav-menu">
+          <a href="#" class="nav-item active" data-filter="ALL"
+            ><i class="fa-solid fa-border-all"></i> Todos os Jogos</a
+          >
+          <a href="#" class="nav-item" data-filter="PC"
+            ><i class="fa-solid fa-desktop"></i> PC Games</a
+          >
+          <a href="#" class="nav-item" data-filter="EMULATOR"
+            ><i class="fa-solid fa-compact-disc"></i> Emuladores</a
+          >
+        </nav>
+        <div class="sidebar-footer">
+          <button id="btn-add" class="btn-add-game">
+            <i class="fa-solid fa-plus"></i> Adicionar Jogo
+          </button>
+        </div>
+      </aside>
+
+      <main class="content">
+        <header class="top-bar">
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input
+              type="text"
+              id="search-input"
+              placeholder="Buscar na minha biblioteca..."
+            />
+          </div>
+        </header>
+
+        <div class="hero-banner">
+          <div class="hero-content">
+            <span class="badge">DESTAQUE</span>
+            <h2 id="hero-title">Selecione um jogo</h2>
+            <p id="hero-desc">
+              Sua biblioteca personalizada de games e emuladores.
+            </p>
+          </div>
+        </div>
+
+        <section class="library-section">
+          <h3 class="section-title" id="section-category-title">
+            Instalados no HD
+          </h3>
+          <div id="game-grid" class="game-grid"></div>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="modal-add" class="steam-modal">
+      <div class="modal-header">
+        <h2>
+          <i class="fa-solid fa-folder-plus"></i> Cadastrar Novo Jogo / Emulador
+        </h2>
+        <button class="btn-close" id="btn-modal-close">&times;</button>
+      </div>
+      <form id="form-game" class="modal-body">
+        <div class="form-group">
+          <label for="title">Nome do Jogo</label>
+          <input
+            type="text"
+            id="title"
+            placeholder="Ex: God of War, Ryujinx, DBZ..."
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="category">Categoria</label>
+          <select id="category" class="select-input">
+            <option value="PC">PC Game</option>
+            <option value="EMULATOR">Emulador</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="cover_image"
+            >Imagem de Capa (Horizontal - URL ou Local)</label
+          >
+          <div style="display: flex; gap: 8px">
+            <input
+              type="text"
+              id="cover_image"
+              placeholder="Ex: https://... ou selecione um arquivo"
+              required
+              style="flex: 1"
+            />
+            <button type="button" id="btn-browse-cover" class="btn-secondary">
+              Procurar
+            </button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="executable_path">Caminho do Executável (.exe)</label>
+          <div style="display: flex; gap: 8px">
+            <input
+              type="text"
+              id="executable_path"
+              placeholder="Caminho do executável"
+              required
+              style="flex: 1"
+            />
+            <button type="button" id="btn-browse-exe" class="btn-secondary">
+              Procurar
+            </button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="arguments">Argumentos / ROM (Opcional)</label>
+          <div style="display: flex; gap: 8px">
+            <input
+              type="text"
+              id="arguments"
+              placeholder="Ex: C:\Roms\jogo.iso ou -fullscreen"
+              style="flex: 1"
+            />
+            <button type="button" id="btn-browse-rom" class="btn-secondary">
+              ROM
+            </button>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" id="btn-modal-cancel">
+            Cancelar
+          </button>
+          <button type="submit" class="btn-primary">
+            Salvar na Biblioteca
+          </button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="renderer.js"></script>
+  </body>
+</html>

@@ -1,0 +1,51 @@
+{
+  "name": "laucher_games",
+  "version": "1.0.0",
+  "description": "Launcher de jogos e emuladores para PC",
+  "main": "dist/main/main.js",
+  "scripts": {
+    "copy-assets": "copyfiles -u 2 src/renderer/index.html src/renderer/styles.css dist/renderer/",
+    "build": "tsc && npm run copy-assets",
+    "start": "npm run build && electron .",
+    "dist": "npm run build && electron-builder --win nsis",
+    "dist:portable": "npm run build && electron-builder --win portable"
+  },
+  "build": {
+    "appId": "com.dokatest.launcher",
+    "productName": "SteamDeckLauncher",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "node_modules/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Steam Deck PC Launcher"
+    }
+  },
+  "dependencies": {
+    "electron-store": "^11.0.2",
+    "sqlite": "^5.1.1",
+    "sqlite3": "^5.1.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.13.4",
+    "@types/sqlite3": "^3.1.11",
+    "copyfiles": "^2.4.1",
+    "electron": "^44.3.0",
+    "electron-builder": "^26.15.3",
+    "typescript": "^5.4.0"
+  }
+}
